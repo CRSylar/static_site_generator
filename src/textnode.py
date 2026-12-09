@@ -10,7 +10,8 @@ class TextType(Enum):
     LINK_TEXT = "link"
     IMAGE_LINK_TEXT = "image"
 
-class TextNode:
+
+class TextNode(object):
     text: str
     text_type: TextType
     url: str | None = None
@@ -20,7 +21,10 @@ class TextNode:
         self.text_type = text_type
         self.url = url
 
-    def __eg__(self, other: TextNode) -> bool:
+    @override
+    def __eq__(self, other: object) -> bool:
+        if not isinstance(other, TextNode):
+            return NotImplemented
         et = self.text == other.text
         ett = self.text_type == other.text_type
         eu = self.url == other.url
