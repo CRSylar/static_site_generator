@@ -1,7 +1,7 @@
 from enum import Enum
 from typing import override
 
-from htlmnode import LeafNode
+from htlmnode import HtmlNode, LeafNode, ParentNode
 
 
 class TextType(Enum):
@@ -37,10 +37,10 @@ class TextNode:
         return f"TextNode({self.text}, {self.text_type.value}, {self.url})"
 
 
-def text_node_to_html_node(text_node: TextNode) -> LeafNode:
+def text_node_to_html_node(text_node: TextNode) -> HtmlNode:
     match text_node.text_type:
         case TextType.PLAIN_TEXT:
-            return LeafNode(None, text_node.text)
+            return LeafNode(None, text_node.text.replace("\n", " "))
         case TextType.BOLD_TEXT:
             return LeafNode("b", text_node.text)
         case TextType.ITALIC_TEXT:
@@ -57,3 +57,10 @@ def text_node_to_html_node(text_node: TextNode) -> LeafNode:
             return LeafNode("img", "", {"src": text_node.url, "alt": text_node.text})
         case _:
             raise TypeError("unrecognized type")
+
+
+def wrap_in_li(nodes: list[HtmlNode]) -> list[HtmlNode]:
+    acc: list[HtmlNode] = []
+    for node in nodes:
+        acc.append(ParentNode("li", [node], None))
+    return acc
