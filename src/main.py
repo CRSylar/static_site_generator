@@ -1,9 +1,16 @@
+import sys
+
 from generate import copy_dir_to_dir, generate_page_recursive
 
 
 def main():
-    copy_dir_to_dir("./static", "./public")
-    generate_page_recursive("./content/", "./template.html", "./public/")
+    basepath = "/"
+
+    if sys.argv[1] != "":
+        basepath = sys.argv[1]
+
+    copy_dir_to_dir("./static", "./docs")
+    generate_page_recursive("./content/", "./template.html", "./docs/", basepath)
 
 
 main()
