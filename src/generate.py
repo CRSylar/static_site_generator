@@ -38,8 +38,8 @@ def generate_page(from_path: str, template_path: str, dest_path: str, base_path:
             title = extract_title(src)
             template = template.replace("{{ Title }}", title)
             template = template.replace("{{ Content }}", html)
-            template = template.replace('href="/"', f'href="{base_path}"')
-            template = template.replace('src="/"', f'src="{base_path}"')
+            template = template.replace('href="/', f'href="{base_path}')
+            template = template.replace('src="/', f'src="{base_path}')
             if not os.path.exists(dest_path):
                 os.makedirs(os.path.dirname(dest_path), 511, True)
             with open(dest_path, "+a") as dest_fd:
