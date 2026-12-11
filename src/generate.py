@@ -42,3 +42,21 @@ def generate_page(from_path: str, template_path: str, dest_path: str):
                 os.makedirs(os.path.dirname(dest_path), 511, True)
             with open(dest_path, "+a") as dest_fd:
                 _ = dest_fd.write(template)
+
+
+def generate_page_recursive(
+    dir_path_content: str, template_path: str, dest_dir_path: str
+):
+    if not os.path.isdir(dir_path_content):
+        raise ValueError(f"source is not a directory: {dir_path_content}")
+    files = os.listdir(dir_path_content)
+    print(f"files:{files}")
+    for file in files:
+        path = os.path.join(dir_path_content, file)
+        dest_path = os.path.join(dest_dir_path, file)
+        print(f"source{path}, dest{dest_path}")
+        if os.path.isfile(path):
+            dest_path = dest_path.replace(".md", ".html")
+            generate_page(path, template_path, dest_path)
+            continue
+        generate_page_recursive(path, template_path, dest_path)
