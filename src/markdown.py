@@ -12,3 +12,12 @@ def markdown_to_html_node(markdown: str) -> ParentNode:
         acc.append(node)
 
     return ParentNode("div", acc, None)
+
+
+def extract_title(markdown: str) -> str:
+    lines = markdown.splitlines()
+    for l in lines:
+        if l.startswith("#") and l[1] != "#":
+            return l.removeprefix("#").strip()
+
+    raise ValueError("Missing H1 header")

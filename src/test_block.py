@@ -42,16 +42,16 @@ another
 
     def test_block_ord_list(self):
         md = """
-. this is a list
-. with items
-. another
+1. this is a list
+2. with items
+3. another
 """
         self.assertEqual(block_to_block_type(md), BlockType.ORDERED_LIST)
 
     def test_block_ord_list_malformed(self):
         md = """
-. this is a list
+1. this is a list
 - with items
-. another
+1. another
 """
         self.assertEqual(block_to_block_type(md), BlockType.PARAGRAPH)

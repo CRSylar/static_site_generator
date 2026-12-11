@@ -1,6 +1,6 @@
 import unittest
 
-from markdown import markdown_to_html_node
+from markdown import extract_title, markdown_to_html_node
 
 
 class TestMarkdown(unittest.TestCase):
@@ -46,7 +46,6 @@ This is another paragraph with _italic_ text and `code` here
             "<div><p>This is <b>bolded</b> paragraph text in a p tag here</p><p>This is another paragraph with <i>italic</i> text and <code>code</code> here</p></div>",
         )
 
-
     def test_codeblock(self):
         md = """
 ```
@@ -61,3 +60,16 @@ the **same** even with inline stuff
             html,
             "<div><pre><code>This is text that _should_ remain\nthe **same** even with inline stuff\n</code></pre></div>",
         )
+
+    def test_extract_title(self):
+        md = """
+# title
+"""
+        self.assertEqual(extract_title(md), "title")
+
+    def test_extract_title_misleading(self):
+        md = """
+## noTitle
+"""
+        with self.assertRaises(ValueError):
+            _ = extract_title(md)

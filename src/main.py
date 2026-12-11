@@ -1,8 +1,10 @@
 
-from textnode import TextNode, TextType
+from generate import copy_dir_to_dir, generate_page
 
 
 def main():
-    print(TextNode("this is some anchor text", TextType.PLAIN_TEXT, "https://boot.dev"))
+    copy_dir_to_dir("./static", "./public")
+    generate_page("./content/index.md", "./template.html", "./public/index.html")
+
 
 main()
